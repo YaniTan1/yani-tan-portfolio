@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yani Tan ✦ Artist & Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Caveat:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #1a1a1a;
+  --white: #ffffff;
+  --cream: #fefcf8;
+  --gray:  #f4f2ee;
+  --line:  2px solid #1a1a1a;
+  --line-thin: 1.5px solid #1a1a1a;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--black);
+  overflow-x: hidden;
+}
+
+/* ── SVG DOODLE ICONS ── */
+.doodle { display: inline-block; }
+
+/* ── NAV ── */
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 52px;
+  border-bottom: var(--line);
+  background: var(--white);
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-logo {
+  font-family: 'Caveat', cursive;
+  font-size: 26px; font-weight: 700;
+  color: var(--black); text-decoration: none;
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-logo::before { content: '✦'; font-size: 16px; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--black); text-decoration: none;
+  letter-spacing: 0.5px;
+  position: relative; padding-bottom: 2px;
+}
+.nav-links a::after {
+  content: ''; position: absolute;
+  bottom: -2px; left: 0; right: 0; height: 2px;
+  background: var(--black); transform: scaleX(0);
+  transition: transform 0.2s; transform-origin: left;
+}
+.nav-links a:hover::after { transform: scaleX(1); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 88vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: var(--line);
+  position: relative; overflow: hidden;
+}
+.hero-left {
+  padding: 80px 60px;
+  border-right: var(--line);
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Caveat', cursive;
+  font-size: 16px; color: #666;
+  margin-bottom: 20px;
+}
+.hero-tag::before { content: '↓'; }
+.hero-name {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 900;
+  font-size: clamp(56px, 7vw, 92px);
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin-bottom: 12px;
+}
+.hero-name-en {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 600;
+  color: #444; margin-bottom: 32px;
+  letter-spacing: 1px;
+}
+.hero-desc {
+  font-size: 15px; line-height: 1.9; color: #555;
+  max-width: 380px; margin-bottom: 40px;
+  font-weight: 600;
+}
+.hero-cta {
+  display: flex; gap: 14px; flex-wrap: wrap;
+}
+.btn {
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 800;
+  padding: 12px 28px;
+  border: var(--line); border-radius: 100px;
+  text-decoration: none; cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+  display: inline-block;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-solid { background: var(--black); color: var(--white); }
+.btn-outline { background: transparent; color: var(--black); }
+.btn-outline:hover { background: var(--gray); }
+
+/* Floating doodles around hero */
+.hero-doodles {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+}
+.hero-left > *:not(.hero-doodles) { position: relative; z-index: 1; }
+
+/* Hero right — big illustration area */
+.hero-right {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--white);
+  position: relative; overflow: hidden;
+  padding: 60px;
+}
+.hero-illustration {
+  width: 100%; max-width: 420px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── SCROLL TAG ── */
+.scroll-tag {
+  text-align: center; padding: 16px;
+  border-bottom: var(--line);
+  overflow: hidden; background: var(--black);
+}
+.scroll-inner {
+  display: flex; animation: scroll-left 20s linear infinite; white-space: nowrap;
+}
+.scroll-item {
+  font-family: 'Caveat', cursive;
+  font-size: 18px; color: var(--white);
+  padding: 0 32px; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 16px;
+}
+.scroll-star { color: var(--white); font-size: 14px; }
+@keyframes scroll-left { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── SECTION COMMON ── */
+.section { padding: 80px 52px; border-bottom: var(--line); }
+.sec-eyebrow {
+  font-family: 'Caveat', cursive;
+  font-size: 16px; color: #888;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.sec-eyebrow::before { content: '✦'; font-size: 12px; }
+.sec-title {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 5vw, 60px);
+  letter-spacing: -1px; line-height: 0.95;
+  margin-bottom: 48px;
+}
+.sec-title span { font-family: 'Caveat', cursive; font-size: 0.65em; color: #888; font-weight: 600; }
+
+/* ── ART GRID ── */
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.art-card {
+  border: var(--line); border-radius: 20px;
+  overflow: hidden; cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.23,1,0.32,1), box-shadow 0.25s;
+  background: var(--white);
+}
+.art-card:hover { transform: translateY(-6px) rotate(-0.5deg); box-shadow: 4px 8px 0 var(--black); }
+.art-card-top {
+  aspect-ratio: 3/4;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  border-bottom: var(--line);
+}
+.ac1 { background: #FDE8E8; }
+.ac2 { background: #E8F5E8; }
+.ac3 { background: #E8EAF5; }
+.ac4 { background: #FEF3E2; }
+.art-card-inner { padding: 18px 20px; }
+.art-year {
+  font-family: 'Caveat', cursive;
+  font-size: 13px; color: #999; margin-bottom: 4px;
+}
+.art-name {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 700; font-size: 16px; line-height: 1.3; margin-bottom: 10px;
+}
+.art-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.art-tag {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.5px;
+  padding: 3px 10px; border-radius: 100px; border: var(--line-thin);
+  background: transparent;
+}
+
+/* ── PROJECT CARDS ── */
+.proj-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.proj-card {
+  border: var(--line); border-radius: 24px;
+  padding: 40px; background: var(--white);
+  transition: transform 0.25s, box-shadow 0.25s;
+  position: relative; overflow: hidden;
+}
+.proj-card:hover { transform: translateY(-4px); box-shadow: 4px 6px 0 var(--black); }
+.proj-card-num {
+  font-family: 'Caveat', cursive;
+  font-size: 72px; font-weight: 700;
+  color: rgba(0,0,0,0.05);
+  position: absolute; top: 10px; right: 20px;
+  line-height: 1;
+}
+.proj-tag-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Caveat', cursive;
+  font-size: 14px; color: #888;
+  margin-bottom: 12px;
+}
+.proj-tag-pill::before { content: '◎'; font-size: 10px; }
+.proj-name {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 900; font-size: 30px;
+  letter-spacing: -0.5px; margin-bottom: 14px; line-height: 1.1;
+}
+.proj-desc {
+  font-size: 13.5px; line-height: 1.85; color: #555;
+  margin-bottom: 24px; font-weight: 600;
+}
+.proj-link-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--black); text-decoration: none;
+  border-bottom: 2px solid var(--black); padding-bottom: 2px;
+  transition: opacity 0.2s;
+}
+.proj-link-btn:hover { opacity: 0.6; }
+.proj-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
+.ppill {
+  font-size: 10px; font-weight: 800;
+  padding: 4px 12px; border-radius: 100px; border: var(--line-thin);
+}
+.ppill.pink { background: #FDE8E8; }
+.ppill.green { background: #E8F5E8; }
+.ppill.yellow { background: #FEF3E2; }
+.ppill.dark { background: var(--black); color: var(--white); }
+.ppill.blue { background: #E8EAF5; }
+
+/* ── ABOUT SPLIT ── */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  align-items: center;
+}
+.about-text .sec-title { margin-bottom: 20px; }
+.about-body {
+  font-size: 14.5px; line-height: 1.9; color: #555;
+  margin-bottom: 28px; font-weight: 600;
+}
+.skill-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.skill-chip {
+  font-size: 12px; font-weight: 800;
+  padding: 7px 16px; border-radius: 100px;
+  border: var(--line); background: var(--white);
+  transition: background 0.2s;
+}
+.skill-chip:hover { background: #f0f0f0; }
+.sva-box {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: var(--line); border-radius: 16px;
+  padding: 14px 20px;
+  font-weight: 800; font-size: 13px;
+}
+.sva-box .sva { font-family: 'Caveat', cursive; font-size: 22px; font-weight: 700; }
+
+/* About visual */
+.about-visual {
+  position: relative; height: 440px;
+  display: flex; align-items: center; justify-content: center;
+}
+.doodle-frame {
+  width: 260px; height: 340px;
+  border: var(--line); border-radius: 30px 30px 30px 30px;
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; transform: rotate(-2deg);
+}
+.doodle-frame-2 {
+  position: absolute;
+  width: 200px; height: 260px;
+  border: var(--line); border-radius: 24px;
+  background: #FDE8E8;
+  bottom: 20px; right: 20px;
+  transform: rotate(4deg); z-index: -1;
+}
+.doodle-frame-3 {
+  position: absolute;
+  width: 140px; height: 140px;
+  border: var(--line); border-radius: 50%;
+  background: #E8F5E8;
+  top: 20px; left: 10px;
+  transform: rotate(-5deg); z-index: -1;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── YEAR ACCORDION ── */
+.year-list { border: var(--line); border-radius: 24px; overflow: hidden; }
+.year-item {
+  border-bottom: var(--line);
+  transition: background 0.2s;
+}
+.year-item:last-child { border-bottom: none; }
+.year-item:hover { background: var(--gray); }
+.year-header-row {
+  display: grid; grid-template-columns: 100px 1fr auto;
+  align-items: center; padding: 28px 32px; gap: 20px;
+}
+.year-num-big {
+  font-family: 'Caveat', cursive;
+  font-size: 42px; font-weight: 700; color: #ccc; line-height: 1;
+}
+.year-title-text {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 700; font-size: 18px;
+}
+.year-sub { font-size: 12px; color: #888; margin-top: 3px; font-weight: 600; }
+.year-chips { display: flex; gap: 6px; }
+.ychip {
+  font-size: 10px; font-weight: 800;
+  padding: 4px 10px; border-radius: 100px; border: var(--line-thin);
+}
+.ychip.p { background: #FDE8E8; }
+.ychip.g { background: #E8F5E8; }
+.ychip.y { background: #FEF3E2; }
+.ychip.b { background: #E8EAF5; }
+
+/* ── CONTACT ── */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+}
+.contact-left {
+  padding: 80px 56px;
+  border-right: var(--line);
+  position: relative; overflow: hidden;
+}
+.contact-big {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 900;
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: 0.95; letter-spacing: -2px; margin-bottom: 20px;
+}
+.contact-sub {
+  font-family: 'Caveat', cursive;
+  font-size: 18px; color: #888; margin-bottom: 32px; line-height: 1.7;
+}
+.contact-email {
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 800;
+  color: var(--black); text-decoration: none;
+  border-bottom: 2.5px solid var(--black); padding-bottom: 3px;
+  display: inline-block; transition: opacity 0.2s;
+}
+.contact-email:hover { opacity: 0.6; }
+.contact-doodle-bg {
+  position: absolute; bottom: 20px; right: 20px;
+  opacity: 0.06; pointer-events: none;
+  font-family: 'Caveat', cursive; font-size: 140px; font-weight: 700;
+  line-height: 1;
+}
+
+.contact-right { padding: 80px 52px; background: var(--white); }
+.contact-right-title {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 900; font-size: 22px; margin-bottom: 32px;
+  display: flex; align-items: center; gap: 10px;
+}
+.contact-right-title::before { content: ''; display: inline-block; width: 24px; height: 24px; background: var(--black); border-radius: 50%; flex-shrink: 0; animation: blink 2s ease infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.soc-list { list-style: none; }
+.soc-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 0; border-bottom: var(--line-thin);
+  transition: background 0.15s; cursor: default;
+}
+.soc-row:first-child { border-top: var(--line-thin); }
+.soc-row:hover { padding-left: 8px; padding-right: 8px; background: var(--gray); border-radius: 10px; }
+.soc-name { font-weight: 800; font-size: 18px; }
+.soc-handle { font-family: 'Caveat', cursive; font-size: 14px; color: #888; margin-top: 2px; }
+.soc-arrow { font-size: 18px; transform: rotate(-45deg); }
+
+/* ── FOOTER ── */
+footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 52px;
+  border-top: var(--line); background: var(--white);
+}
+.footer-logo {
+  font-family: 'Caveat', cursive; font-size: 22px; font-weight: 700;
+}
+.footer-copy { font-size: 12px; color: #aaa; font-weight: 600; }
+.footer-links { display: flex; gap: 24px; list-style: none; }
+.footer-links a {
+  font-size: 12px; font-weight: 700;
+  color: #888; text-decoration: none; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--black); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Yani Tan</a>
+  <ul class="nav-links">
+    <li><a href="#art">Art Works</a></li>
+    <li><a href="#uiux">UI / UX</a></li>
+    <li><a href="#games">Games</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <!-- Scattered doodles -->
+    <svg style="position:absolute;top:40px;left:40px;opacity:0.18" width="44" height="54" viewBox="0 0 44 54"><ellipse cx="22" cy="44" rx="14" ry="8" fill="none" stroke="#1a1a1a" stroke-width="2"/><rect x="10" y="20" width="24" height="26" rx="5" fill="none" stroke="#1a1a1a" stroke-width="2"/><line x1="14" y1="20" x2="14" y2="8" stroke="#1a1a1a" stroke-width="2"/><line x1="22" y1="20" x2="22" y2="4" stroke="#1a1a1a" stroke-width="2"/><line x1="30" y1="20" x2="30" y2="10" stroke="#1a1a1a" stroke-width="2"/><path d="M10 8 Q14 2 14 8" fill="none" stroke="#1a1a1a" stroke-width="2"/><path d="M18 4 Q22 -2 22 4" fill="none" stroke="#1a1a1a" stroke-width="2"/><path d="M26 10 Q30 4 30 10" fill="none" stroke="#1a1a1a" stroke-width="2"/></svg>
+
+    <svg style="position:absolute;top:100px;right:50px;opacity:0.14" width="36" height="36" viewBox="0 0 36 36"><path d="M18 2 L21 13 L33 13 L23 20 L27 32 L18 25 L9 32 L13 20 L3 13 L15 13 Z" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="18" r="3" fill="none" stroke="#1a1a1a" stroke-width="1.5"/></svg>
+
+    <svg style="position:absolute;bottom:120px;left:30px;opacity:0.15" width="50" height="40" viewBox="0 0 50 40"><ellipse cx="20" cy="20" rx="18" ry="14" fill="none" stroke="#1a1a1a" stroke-width="2"/><circle cx="14" cy="17" r="2" fill="#1a1a1a"/><circle cx="26" cy="17" r="2" fill="#1a1a1a"/><path d="M14 24 Q20 30 26 24" fill="none" stroke="#1a1a1a" stroke-width="2"/><path d="M38 10 Q50 10 50 20 Q50 30 38 30" fill="none" stroke="#1a1a1a" stroke-width="2"/><path d="M38 16 L44 20 L38 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/></svg>
+
+    <svg style="position:absolute;bottom:60px;right:40px;opacity:0.12" width="40" height="44" viewBox="0 0 40 44"><rect x="8" y="12" width="24" height="28" rx="4" fill="none" stroke="#1a1a1a" stroke-width="2"/><path d="M14 12 L14 8 Q20 4 26 8 L26 12" fill="none" stroke="#1a1a1a" stroke-width="2"/><rect x="14" y="22" width="12" height="3" rx="1.5" fill="#1a1a1a" opacity="0.3"/><rect x="14" y="28" width="8" height="3" rx="1.5" fill="#1a1a1a" opacity="0.3"/></svg>
+
+    <div class="hero-tag">Nice to meet you</div>
+    <h1 class="hero-name">谭亚妮<br>Yani Tan</h1>
+    <p class="hero-name-en">Artist &amp; Designer ✦ SVA NYC</p>
+    <p class="hero-desc">
+      I make pictures that feel alive — from watercolour illustrations of the 24 solar terms to UI apps and playable games. Currently at the School of Visual Arts, New York.
+    </p>
+    <div class="hero-cta">
+      <a href="#art" class="btn btn-solid">See My Work →</a>
+      <a href="#contact" class="btn btn-outline">Say Hello ✦</a>
+    </div>
+  </div>
+
+  <!-- Hero right: big hero illustration -->
+  <div class="hero-right">
+    <div class="hero-illustration">
+      <svg viewBox="0 0 420 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px">
+        <!-- Big circle backdrop -->
+        <circle cx="210" cy="220" r="160" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="8 6"/>
+
+        <!-- Cactus left big -->
+        <ellipse cx="80" cy="400" rx="28" ry="12" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="66" y="320" width="28" height="82" rx="14" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M66 345 Q48 340 48 358 Q48 370 66 368" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M94 355 Q112 348 112 366 Q112 378 94 376" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <line x1="72" y1="330" x2="72" y2="390" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <line x1="80" y1="328" x2="80" y2="392" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <line x1="88" y1="330" x2="88" y2="390" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="3 4"/>
+
+        <!-- Cat in center -->
+        <ellipse cx="210" cy="300" rx="60" ry="45" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+        <circle cx="210" cy="230" r="42" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+        <!-- Ears -->
+        <path d="M178 208 L168 186 L192 200 Z" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M242 208 L252 186 L228 200 Z" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- Face -->
+        <circle cx="197" cy="228" r="4" fill="#1a1a1a"/>
+        <circle cx="223" cy="228" r="4" fill="#1a1a1a"/>
+        <path d="M203 242 Q210 250 217 242" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <line x1="210" y1="235" x2="210" y2="242" stroke="#1a1a1a" stroke-width="1.5"/>
+        <!-- Whiskers -->
+        <line x1="174" y1="236" x2="194" y2="238" stroke="#1a1a1a" stroke-width="1.5"/>
+        <line x1="174" y1="242" x2="194" y2="242" stroke="#1a1a1a" stroke-width="1.5"/>
+        <line x1="226" y1="238" x2="246" y2="236" stroke="#1a1a1a" stroke-width="1.5"/>
+        <line x1="226" y1="242" x2="246" y2="242" stroke="#1a1a1a" stroke-width="1.5"/>
+        <!-- Tail -->
+        <path d="M270 310 Q310 280 300 240 Q290 210 310 200" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+        <!-- Paws -->
+        <ellipse cx="176" cy="336" rx="16" ry="10" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <ellipse cx="244" cy="336" rx="16" ry="10" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+
+        <!-- Stars scattered -->
+        <path d="M340 80 L343 90 L353 90 L345 96 L348 106 L340 100 L332 106 L335 96 L327 90 L337 90 Z" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+        <path d="M60 120 L62 127 L69 127 L63 131 L65 139 L60 135 L55 139 L57 131 L51 127 L58 127 Z" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+        <circle cx="340" cy="90" r="4" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+
+        <!-- Cloud top right -->
+        <path d="M320 60 Q320 42 336 42 Q340 30 354 32 Q368 26 372 40 Q384 40 384 54 Q384 64 374 64 L328 64 Q318 64 320 60Z" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <line x1="332" y1="72" x2="330" y2="80" stroke="#1a1a1a" stroke-width="1.5"/>
+        <line x1="346" y1="74" x2="346" y2="84" stroke="#1a1a1a" stroke-width="1.5"/>
+        <line x1="360" y1="72" x2="362" y2="80" stroke="#1a1a1a" stroke-width="1.5"/>
+
+        <!-- Gift box -->
+        <rect x="320" y="380" width="60" height="50" rx="6" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <rect x="316" y="370" width="68" height="16" rx="4" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <line x1="350" y1="370" x2="350" y2="430" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M334 370 Q342 358 350 370" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M366 370 Q358 358 350 370" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- Ribbon lines on box -->
+        <line x1="316" y1="395" x2="384" y2="395" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+        <!-- Spiral sun top left -->
+        <circle cx="76" cy="70" r="16" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M76 50 L76 44" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M76 90 L76 96" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M56 70 L50 70" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M96 70 L102 70" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M62 56 L58 52" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M90 56 L94 52" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M62 84 L58 88" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M90 84 L94 88" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M80 66 Q84 70 80 74 Q76 78 72 74 Q68 70 72 66 Q76 62 80 66Z" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+
+        <!-- Paintbrush floating -->
+        <rect x="170" y="60" width="14" height="90" rx="7" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M170 148 Q177 162 184 148" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <ellipse cx="177" cy="160" rx="5" ry="6" fill="#1a1a1a" opacity="0.3"/>
+        <line x1="177" y1="60" x2="177" y2="50" stroke="#1a1a1a" stroke-width="2"/>
+        <circle cx="177" cy="47" r="4" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+
+        <!-- Small doodle book -->
+        <rect x="30" y="170" width="36" height="28" rx="3" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M30 170 Q48 160 66 170" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <path d="M30 198 Q48 208 66 198" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+        <line x1="48" y1="162" x2="48" y2="206" stroke="#1a1a1a" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SCROLL MARQUEE -->
+<div class="scroll-tag" style="overflow:hidden;padding:14px 0">
+  <div class="scroll-inner">
+    <span class="scroll-item">Illustration <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">二十四节气 <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">Watercolour <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">School of Visual Arts <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">UI / UX Design <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">Games Design <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">NoseNotes <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">Virus Killer <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">Illustration <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">二十四节气 <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">Watercolour <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">School of Visual Arts <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">UI / UX Design <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">Games Design <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">NoseNotes <span class="scroll-star">✦</span></span>
+    <span class="scroll-item">Virus Killer <span class="scroll-star">✦</span></span>
+  </div>
+</div>
+
+<!-- ART WORKS -->
+<section class="section" id="art">
+  <div class="sec-eyebrow reveal">Undergraduate Art Work</div>
+  <h2 class="sec-title reveal">本科艺术作品 <span>/ SVA 2021–2025</span></h2>
+  <div class="art-grid reveal" style="transition-delay:.1s">
+    <!-- Year 1 -->
+    <div class="art-card">
+      <div class="art-card-top ac1">
+        <svg viewBox="0 0 140 160" width="120">
+          <ellipse cx="70" cy="140" rx="40" ry="14" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="46" y="72" width="48" height="72" rx="8" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="56" y1="72" x2="56" y2="50" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="70" y1="72" x2="70" y2="44" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="84" y1="72" x2="84" y2="52" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M46 50 Q56 38 56 50" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M60 44 Q70 32 70 44" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M74 52 Q84 40 84 52" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="52" y1="90" x2="88" y2="90" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <line x1="52" y1="102" x2="80" y2="102" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <line x1="52" y1="114" x2="88" y2="114" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <path d="M20 30 Q20 18 28 18 Q30 10 38 11 Q46 8 48 16 Q56 15 56 24 Q56 32 50 32 L24 32 Q18 32 20 30Z" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <text x="26" y="28" font-size="10" font-family="serif" fill="#1a1a1a">大雪</text>
+        </svg>
+      </div>
+      <div class="art-card-inner">
+        <div class="art-year">First Year · 2021</div>
+        <div class="art-name">二十四节气插画书</div>
+        <div class="art-tags">
+          <span class="art-tag">Watercolour</span>
+          <span class="art-tag">Book Art</span>
+          <span class="art-tag">古诗词</span>
+        </div>
+      </div>
+    </div>
+    <!-- Year 2 -->
+    <div class="art-card">
+      <div class="art-card-top ac2">
+        <svg viewBox="0 0 140 160" width="120">
+          <ellipse cx="55" cy="95" rx="40" ry="50" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+          <ellipse cx="95" cy="80" rx="28" ry="36" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <circle cx="60" cy="60" r="18" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M40 100 Q70 120 90 100" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <ellipse cx="55" cy="140" rx="30" ry="8" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="art-card-inner">
+        <div class="art-year">Second Year · 2022</div>
+        <div class="art-name">Abstract Figures</div>
+        <div class="art-tags">
+          <span class="art-tag">Painting</span>
+          <span class="art-tag">Abstract</span>
+        </div>
+      </div>
+    </div>
+    <!-- Year 3 -->
+    <div class="art-card">
+      <div class="art-card-top ac3">
+        <svg viewBox="0 0 140 160" width="120">
+          <rect x="30" y="30" width="80" height="100" rx="4" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="38" y="38" width="64" height="50" rx="2" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <line x1="38" y1="100" x2="102" y2="100" stroke="#1a1a1a" stroke-width="1.5"/>
+          <line x1="38" y1="108" x2="80" y2="108" stroke="#1a1a1a" stroke-width="1.5"/>
+          <line x1="38" y1="116" x2="90" y2="116" stroke="#1a1a1a" stroke-width="1.5"/>
+          <circle cx="70" cy="63" r="14" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M60 60 L70 58 L78 66 L70 68 Z" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <rect x="100" y="20" width="24" height="32" rx="3" fill="none" stroke="#1a1a1a" stroke-width="1.5" transform="rotate(15 112 36)"/>
+        </svg>
+      </div>
+      <div class="art-card-inner">
+        <div class="art-year">Third Year · 2023</div>
+        <div class="art-name">Digital Compositing</div>
+        <div class="art-tags">
+          <span class="art-tag">Photoshop</span>
+          <span class="art-tag">Digital Art</span>
+        </div>
+      </div>
+    </div>
+    <!-- Year 4 -->
+    <div class="art-card">
+      <div class="art-card-top ac4">
+        <svg viewBox="0 0 140 160" width="120">
+          <!-- Fantasy city simplified -->
+          <rect x="20" y="80" width="30" height="60" rx="4" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="55" y="60" width="30" height="80" rx="4" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <rect x="90" y="70" width="30" height="70" rx="4" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <!-- rooftops -->
+          <path d="M20 80 L35 65 L50 80" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M55 60 L70 42 L85 60" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <path d="M90 70 L105 55 L120 70" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <!-- fish -->
+          <ellipse cx="70" cy="30" rx="14" ry="8" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <path d="M84 30 L94 24 L94 36 Z" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <circle cx="63" cy="29" r="2" fill="#1a1a1a"/>
+          <!-- girl -->
+          <circle cx="70" cy="118" r="8" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="70" y1="126" x2="70" y2="144" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="70" y1="132" x2="62" y2="138" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="70" y1="132" x2="78" y2="126" stroke="#1a1a1a" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="art-card-inner">
+        <div class="art-year">Fourth Year · 2024</div>
+        <div class="art-name">Fantasy City World</div>
+        <div class="art-tags">
+          <span class="art-tag">Illustration</span>
+          <span class="art-tag">Fantasy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Year timeline -->
+  <div class="year-list reveal" style="margin-top:24px;transition-delay:.2s">
+    <div class="year-item">
+      <div class="year-header-row">
+        <div class="year-num-big">01</div>
+        <div><div class="year-title-text">二十四节气插画书</div><div class="year-sub">Watercolour illustration book pairing classical poetry (Du Fu, Lu You) with seasonal scenes</div></div>
+        <div class="year-chips"><span class="ychip p">Watercolour</span><span class="ychip g">Book Art</span></div>
+      </div>
+    </div>
+    <div class="year-item">
+      <div class="year-header-row">
+        <div class="year-num-big">02</div>
+        <div><div class="year-title-text">Abstract Figures</div><div class="year-sub">Soft pink, grey & orange forms — emotion through shape and negative space</div></div>
+        <div class="year-chips"><span class="ychip p">Painting</span><span class="ychip b">Abstract</span></div>
+      </div>
+    </div>
+    <div class="year-item">
+      <div class="year-header-row">
+        <div class="year-num-big">03</div>
+        <div><div class="year-title-text">Digital Compositing</div><div class="year-sub">Photoshop layers merging photography with illustration into dreamlike scenes</div></div>
+        <div class="year-chips"><span class="ychip y">Photoshop</span><span class="ychip b">Digital</span></div>
+      </div>
+    </div>
+    <div class="year-item">
+      <div class="year-header-row">
+        <div class="year-num-big">04</div>
+        <div><div class="year-title-text">Fantasy City World</div><div class="year-sub">A girl fishing in a surreal pastel cityscape of towering architecture and giant creatures</div></div>
+        <div class="year-chips"><span class="ychip p">Illustration</span><span class="ychip g">Fantasy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UI / UX -->
+<section class="section" id="uiux" style="background:var(--white)">
+  <div class="sec-eyebrow reveal">UI / UX Design</div>
+  <h2 class="sec-title reveal">数字产品设计 <span>/ 2 Projects</span></h2>
+  <div class="proj-row reveal" style="transition-delay:.1s">
+    <div class="proj-card">
+      <div class="proj-card-num">01</div>
+      <div class="proj-tag-pill">Online Collaboration</div>
+      <h3 class="proj-name">Cloud Sync</h3>
+      <p class="proj-desc">An online collaboration platform combining task management, team channels, and AI-powered daily summaries. Built to streamline remote teamwork with intuitive project tracking and real-time communication.</p>
+      <a href="https://down-lever-78308933.figma.site" class="proj-link-btn" target="_blank">↗ View Figma Prototype</a>
+      <div class="proj-pills">
+        <span class="ppill green">Figma</span>
+        <span class="ppill pink">UX Research</span>
+        <span class="ppill yellow">Prototyping</span>
+      </div>
+    </div>
+    <div class="proj-card" style="background:#FDE8E8">
+      <div class="proj-card-num">02</div>
+      <div class="proj-tag-pill">Multisensory · NYC</div>
+      <h3 class="proj-name">NoseNotes</h3>
+      <p class="proj-desc">A mobile app mapping the olfactory identity of New York City — from subway steam to street food. Users document and share urban scents, creating a living sensory portrait of the city. Includes NoseCase, a smartphone attachment with a built-in scent sensor.</p>
+      <a href="#" class="proj-link-btn">↗ View Case Study</a>
+      <div class="proj-pills">
+        <span class="ppill pink">App Design</span>
+        <span class="ppill green">User Research</span>
+        <span class="ppill dark">NYC Inspired</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMES DESIGN -->
+<section class="section" id="games">
+  <div class="sec-eyebrow reveal">Games Design</div>
+  <h2 class="sec-title reveal">游戏设计 <span>/ Play Now on itch.io</span></h2>
+  <div class="proj-row reveal" style="transition-delay:.1s">
+    <div class="proj-card" style="background:#1a1a1a;color:#fff">
+      <div class="proj-card-num" style="color:rgba(255,255,255,0.07)">01</div>
+      <div class="proj-tag-pill" style="color:#aaa">Action · Biology</div>
+      <h3 class="proj-name" style="color:#fff">Virus Killer</h3>
+      <p class="proj-desc" style="color:rgba(255,255,255,0.6)">You are a cell — dodge enemies and eliminate the virus inside the lung. A top-down action game with an organic biological visual style. Purple hues and cell-like forms bring the microscopic world to life.</p>
+      <a href="https://rancestors.itch.io/viruskiller" class="proj-link-btn" style="color:#fff;border-color:#fff" target="_blank">↗ Play on itch.io</a>
+      <div class="proj-pills" style="margin-top:18px">
+        <span class="ppill pink">2D Action</span>
+        <span class="ppill green">Top-Down</span>
+        <span class="ppill blue">Biology Theme</span>
+      </div>
+    </div>
+    <div class="proj-card" style="background:#E8F5E8">
+      <div class="proj-card-num">02</div>
+      <div class="proj-tag-pill">Simulation · Ecology</div>
+      <h3 class="proj-name">Heir of the Junkyard</h3>
+      <p class="proj-desc">A recycle simulator in a charming isometric town. Collect junk, sort trash, and manage your neighbourhood — an eco-conscious game blending resource management with warm hand-crafted visuals and a notebook-style inventory.</p>
+      <a href="https://rancestors.itch.io/recyclesimulator" class="proj-link-btn" target="_blank">↗ Play on itch.io</a>
+      <div class="proj-pills">
+        <span class="ppill green">Isometric</span>
+        <span class="ppill yellow">Simulation</span>
+        <span class="ppill dark">Eco Theme</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="background:var(--white)">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="sec-eyebrow">About Me / 关于我</div>
+      <h2 class="sec-title">Hi, I'm<br>Yani ✦</h2>
+      <p class="about-body">
+        I'm Yani Tan (谭亚妮), an artist and designer at the School of Visual Arts in New York. I work across illustration, watercolour, UI/UX, and games design — always chasing that moment when a picture makes someone stop and <em>feel</em> something.<br><br>
+        My work often draws from Chinese poetry and the 24 solar terms, finding ways to make ancient imagery speak to the contemporary world.
+      </p>
+      <div class="skill-wrap">
+        <span class="skill-chip">Illustration</span>
+        <span class="skill-chip">Watercolour</span>
+        <span class="skill-chip">Photoshop</span>
+        <span class="skill-chip">Figma</span>
+        <span class="skill-chip">UI / UX</span>
+        <span class="skill-chip">Games Design</span>
+        <span class="skill-chip">Book Design</span>
+        <span class="skill-chip">Chinese Poetry</span>
+      </div>
+      <div class="sva-box">
+        <span class="sva">SVA</span>
+        School of Visual Arts · New York
+      </div>
+    </div>
+    <div class="about-visual reveal" style="transition-delay:.1s">
+      <div class="doodle-frame-2"></div>
+      <div class="doodle-frame">
+        <svg viewBox="0 0 200 260" width="180">
+          <!-- Simple self-portrait placeholder doodle -->
+          <circle cx="100" cy="80" r="50" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+          <!-- Hair -->
+          <path d="M55 70 Q60 30 100 28 Q140 30 145 70" fill="none" stroke="#1a1a1a" stroke-width="3"/>
+          <path d="M55 70 Q50 90 56 100" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+          <!-- Eyes -->
+          <circle cx="84" cy="80" r="6" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <circle cx="116" cy="80" r="6" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <circle cx="86" cy="81" r="3" fill="#1a1a1a"/>
+          <circle cx="118" cy="81" r="3" fill="#1a1a1a"/>
+          <!-- Smile -->
+          <path d="M88 100 Q100 112 112 100" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <!-- Blush -->
+          <ellipse cx="76" cy="96" rx="8" ry="5" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity="0.4"/>
+          <ellipse cx="124" cy="96" rx="8" ry="5" fill="none" stroke="#1a1a1a" stroke-width="1.5" opacity="0.4"/>
+          <!-- Body / shirt -->
+          <path d="M60 130 Q100 120 140 130 L150 200 L50 200 Z" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="100" y1="120" x2="100" y2="200" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <!-- Neck -->
+          <rect x="88" y="128" width="24" height="20" rx="10" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+          <!-- Stars around -->
+          <path d="M22 40 L24 46 L30 46 L25 50 L27 57 L22 53 L17 57 L19 50 L14 46 L20 46 Z" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <path d="M168 150 L170 156 L176 156 L171 160 L173 167 L168 163 L163 167 L165 160 L160 156 L166 156 Z" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <!-- Paint drops -->
+          <circle cx="30" cy="180" r="6" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <path d="M30 170 Q30 160 30 154" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+          <circle cx="168" cy="40" r="5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="doodle-frame-3">
+        <svg viewBox="0 0 80 80" width="60">
+          <path d="M40 10 L43 28 L62 28 L47 38 L53 57 L40 47 L27 57 L33 38 L18 28 L37 28 Z" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="padding:0">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <div class="contact-doodle-bg">hi!</div>
+      <div class="sec-eyebrow" style="margin-bottom:24px">Get in Touch / 联系我</div>
+      <h2 class="contact-big">Let's make<br>something<br>together ✦</h2>
+      <p class="contact-sub">
+        Open to illustration commissions,<br>
+        collaborations & internships.<br>
+        Based in New York · From China.
+      </p>
+      <a href="mailto:tanyani2002@163.com" class="contact-email">tanyani2002@163.com</a>
+    </div>
+    <div class="contact-right">
+      <div class="contact-right-title">Find me here</div>
+      <ul class="soc-list">
+        <li class="soc-row">
+          <div><div class="soc-name">Instagram</div><div class="soc-handle">@yani_art__</div></div>
+          <span class="soc-arrow">→</span>
+        </li>
+        <li class="soc-row">
+          <div><div class="soc-name">itch.io</div><div class="soc-handle">rancestors.itch.io</div></div>
+          <span class="soc-arrow">→</span>
+        </li>
+        <li class="soc-row">
+          <div><div class="soc-name">Email</div><div class="soc-handle">tanyani2002@163.com</div></div>
+          <span class="soc-arrow">→</span>
+        </li>
+        <li class="soc-row">
+          <div><div class="soc-name">Phone · CN</div><div class="soc-handle">+86 177 4978 7497</div></div>
+          <span class="soc-arrow">→</span>
+        </li>
+        <li class="soc-row">
+          <div><div class="soc-name">Phone · US</div><div class="soc-handle">+1 201 936 3419</div></div>
+          <span class="soc-arrow">→</span>
+        </li>
+      </ul>
+      <p class="avail-note" style="font-family:'Caveat',cursive;font-size:16px;color:#888;margin-top:28px;line-height:1.8">
+        ● Currently available for freelance<br>
+        Response within 24 hours ✦
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Yani Tan ✦</div>
+  <ul class="footer-links">
+    <li><a href="#art">Art Works</a></li>
+    <li><a href="#uiux">UI/UX</a></li>
+    <li><a href="#games">Games</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Yani Tan · SVA New York</div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
